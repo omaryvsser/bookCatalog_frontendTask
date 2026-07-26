@@ -1,0 +1,54 @@
+.page-header{
+    margin:30px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+}
+
+.page-header h2{
+    margin:0;
+    color:#08294a;
+}
+
+.date{
+    margin-top:8px;
+    color:#777;
+    font-size:14px;
+}
+
+.back-btn{
+    background:#08294a !important;
+    color:white !important;
+}
+
+.details-card{
+    margin:0 40px 40px;
+    padding:24px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    text-align:left;
+    padding:16px;
+    color:#08294a;
+    border-bottom:2px solid #ddd;
+}
+
+td{
+    padding:16px;
+    border-bottom:1px solid #eee;
+}
+
+.total{
+    margin-top:24px;
+    display:flex;
+    justify-content:flex-end;
+    gap:16px;
+    font-size:18px;
+    font-weight:bold;
+    color:#08294a;
+}

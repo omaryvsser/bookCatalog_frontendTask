@@ -1,0 +1,43 @@
+.page-header {
+  padding: 24px 32px 16px;
+}
+
+.page-header h2 {
+  margin: 0;
+  color: #08294a;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.form-card {
+  width: 700px;
+  margin: 0 auto 40px;
+  padding: 30px;
+}
+
+.full-width{
+  width:100%;
+  margin-bottom:18px;
+}
+
+.note {
+  color: #6b7280;
+  font-size: 14px;
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.save-btn {
+  background-color: #08294a !important;
+  color: white !important;
+}
+
+.cancel-btn {
+  border-color: #08294a !important;
+  color: #08294a !important;
+}

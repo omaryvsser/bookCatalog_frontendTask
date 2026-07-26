@@ -1,0 +1,58 @@
+<app-header></app-header>
+
+@if(order(); as currentOrder) {
+  <div class="page-header">
+
+    <div>
+      <h2>Order #{{ currentOrder.id }} Details</h2>
+      <p class="date">
+        Placed on {{ currentOrder.date }}
+      </p>
+    </div>
+
+    <button
+      mat-raised-button
+      class="back-btn"
+      (click)="goBack()">
+      Back To Orders
+    </button>
+
+  </div>
+
+  <mat-card class="details-card">
+    <table>
+
+      <thead>
+        <tr>
+          <th>Book</th>
+          <th>Unit Price</th>
+          <th>Qty</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for(item of currentOrder.items; track item.book.id){
+        <tr>
+          <td>{{ item.book.title }}</td>
+
+          <td>{{ item.book.price }} EGP</td>
+
+          <td>{{ item.quantity }}</td>
+
+          <td>{{ item.subtotal }} EGP</td>
+        </tr>
+        }
+      </tbody>
+
+    </table>
+
+    <hr>
+
+    <div class="total">
+      <span>Order Total :</span>
+      <span>{{ currentOrder.total }} EGP</span>
+    </div>
+
+  </mat-card>
+}

@@ -1,0 +1,89 @@
+<app-header></app-header>
+
+<div class="page-header">
+
+  <h2>Book Catalog</h2>
+
+  <button mat-raised-button color="primary"
+  (click)="openAddBookForm()">
+    <mat-icon>add</mat-icon>
+    Add New Book
+  </button>
+
+  <button mat-raised-button
+  class="orders-btn"
+  (click)="openOrders()">
+    Explore Orders
+  </button>
+</div>
+
+<mat-card class="table-card">
+  <table>
+
+    <thead>
+    <tr>
+
+    <th>Title</th>
+    <th>ISBN</th>
+    <th>Author</th>
+    <th>Price</th>
+    <th>Qty</th>
+    <th>Status</th>
+    <th>Actions</th>
+
+    </tr>
+    </thead>
+
+    <tbody>
+
+      @for(book of books(); track book.id){
+      <tr>
+
+      <td>{{book.title}}</td>
+
+      <td>{{book.isbn}}</td>
+
+      <td>{{book.author}}</td>
+
+      <td>{{book.price}} EGP</td>
+
+      <td>{{book.availableQuantity}}</td>
+
+      <td>
+
+        @if (book.availableQuantity > 5) {
+          <mat-chip class="stock in-stock">In Stock</mat-chip>
+        } @else if (book.availableQuantity > 0) {
+          <mat-chip class="stock low-stock">Low Stock</mat-chip>
+        } @else {
+          <mat-chip class="stock out-stock">Out Of Stock</mat-chip>
+        }
+
+      </td>
+
+      <td class="actions">
+
+        <button mat-raised-button
+        class="view-btn"
+        (click)="openBookDetails(book)">
+          View
+        </button>
+
+        <button mat-raised-button class="edit-btn"
+        (click)="openEditBook(book)">
+          Edit
+        </button>
+
+        <button mat-raised-button
+        class="delete-btn"
+        (click)="deleteBookById(book.id)">
+          Delete
+        </button>
+      </td>
+      </tr>
+      }
+
+    </tbody>
+
+  </table>
+</mat-card>

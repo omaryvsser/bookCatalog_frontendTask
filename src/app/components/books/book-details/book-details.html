@@ -1,0 +1,105 @@
+<app-header></app-header>
+
+
+<div class="page-header">
+
+  <h2>Book Details</h2>
+
+  <div class="header-actions">
+
+    <button
+      mat-raised-button
+      class="edit-btn"
+      (click)="editBook()">
+      Edit
+    </button>
+
+    <button
+      mat-raised-button
+      class="back-btn"
+      (click)="backToList()">
+      Back to List
+    </button>
+
+  </div>
+
+</div>
+
+
+@if(book(); as currentBook) {
+  <mat-card class="details-card">
+
+    <h2>{{ currentBook.title }}</h2>
+
+    <div class="detail-row">
+
+      <span class="label">ISBN</span>
+      <span>{{ currentBook.isbn }}</span>
+
+    </div>
+
+    <div class="detail-row">
+
+      <span class="label">Author</span>
+      <span>{{ currentBook.author }}</span>
+
+    </div>
+
+    <div class="detail-row">
+
+      <span class="label">Price</span>
+      <span>{{ currentBook.price }} EGP</span>
+
+    </div>
+
+    <div class="detail-row">
+
+      <span class="label">Available Quantity</span>
+      <span>{{ currentBook.availableQuantity }}</span>
+
+    </div>
+
+    <div class="detail-row">
+
+      <span class="label">Status</span>
+
+      @if((currentBook.availableQuantity ?? 0) > 5){
+
+        <mat-chip class="stock in-stock">
+          In Stock
+        </mat-chip>
+
+      }
+      @else if((currentBook.availableQuantity ?? 0) > 0){
+
+        <mat-chip class="stock low-stock">
+          Low Stock
+        </mat-chip>
+
+      }
+      @else{
+
+        <mat-chip class="stock out-stock">
+          Out Of Stock
+        </mat-chip>
+
+      }
+
+    </div>
+
+  </mat-card>
+}
+
+
+<div class="orders-section">
+
+  <h3>Orders Containing This Book</h3>
+
+  <mat-card class="orders-card">
+
+    <p>Order #1021 - 2 copies - Jul 18, 2026</p>
+    <p>Order #1048 - 1 copy - Jul 22, 2026</p>
+
+  </mat-card>
+
+</div>

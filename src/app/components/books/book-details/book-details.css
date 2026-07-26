@@ -1,0 +1,88 @@
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:24px 32px;
+}
+
+.page-header h2{
+    margin:0;
+    color:#08294a;
+    font-size:30px;
+    font-weight:600;
+}
+
+.header-actions{
+    display:flex;
+    gap:12px;
+}
+
+.edit-btn{
+    background:#08294a !important;
+    color:white !important;
+}
+
+.back-btn{
+    background:#616161 !important;
+    color:white !important;
+}
+
+.details-card{
+    margin:0 32px 32px;
+    padding:28px;
+}
+
+.details-card h2{
+    margin:0;
+    color:#08294a;
+    font-size:28px;
+}
+
+.detail-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+    border-bottom:1px solid #ececec;
+}
+
+.label{
+    font-weight:600;
+    color:#555;
+}
+
+.orders-section{
+    margin:0 32px 32px;
+}
+
+.orders-section h3{
+    margin-bottom:16px;
+    color:#08294a;
+}
+
+.orders-card{
+    padding:20px;
+}
+
+.orders-card p{
+    margin:12px 0;
+}
+
+.stock{
+    font-weight:600;
+}
+
+.in-stock{
+    background:#e8f5e9 !important;
+    color:#2e7d32 !important;
+}
+
+.low-stock{
+    background:#fff8e1 !important;
+    color:#f9a825 !important;
+}
+
+.out-stock{
+    background:#ffebee !important;
+    color:#c62828 !important;
+}

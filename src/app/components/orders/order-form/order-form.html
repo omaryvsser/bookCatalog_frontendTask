@@ -1,0 +1,110 @@
+<app-header></app-header>
+
+<div class="page-header">
+  <h2>Create New Order</h2>
+
+  <button
+  mat-stroked-button
+  class="back-orders-btn"
+  (click)="goBack()">
+    Back To Orders
+  </button>
+
+</div>
+
+<div class="order-container">
+
+  <!-- Left Side -->
+  <mat-card class="books-card">
+
+    <h3>Selected Books</h3>
+    @for(book of books(); track book.id) {
+      <div
+        class="book-item"
+        [class.out-of-stock]="book.availableQuantity === 0">
+
+        <div class="book-info">
+          <h4>{{ book.title }}</h4>
+          <p>{{ book.price }} EGP</p>
+
+          @if(book.availableQuantity > 0){
+            <span class="available">
+              {{ book.availableQuantity }} Available
+            </span>
+          } @else {
+            <span class="not-available">
+              Out Of Stock
+            </span>
+          }
+        </div>
+
+        <div class="book-actions">
+
+          <mat-form-field appearance="outline">
+            <mat-label>Qty</mat-label>
+
+            <input
+              matInput
+              type="number"
+              min="1"
+              [(ngModel)]="book.orderQuantity">
+          </mat-form-field>
+
+          <button
+            mat-raised-button
+            class="add-btn"
+            [disabled]="book.availableQuantity === 0"
+            (click)="addToCart(book)">
+            Add
+          </button>
+
+        </div>
+
+      </div>
+
+    }
+  </mat-card>
+
+  <!-- Right Side -->
+  <mat-card class="cart-card">
+
+    <h3>Order Cart</h3>
+    @for(item of cart(); track item.book.id) {
+    <div class="cart-item">
+
+      <div>
+        <h4>{{ item.book.title }}</h4>
+        <p>Quantity: {{ item.quantity }}</p>
+      </div>
+
+      <div class="cart-right">
+
+        <span>{{ item.subtotal }} EGP</span>
+
+        <button
+          mat-raised-button
+          class="remove-btn"
+          (click)="removeFromCart(item)">
+          Remove
+        </button>
+
+      </div>
+    </div>
+  }
+    <hr>
+
+    <div class="cart-total">
+      <h3>Total</h3>
+      <h3>{{ grandTotal() }} EGP</h3>
+    </div>
+
+    <button mat-raised-button
+    class="place-order-btn"
+    [disabled]="cart().length === 0"
+    (click)="placeOrder()">
+      Place Order
+    </button>
+
+  </mat-card>
+
+</div>
