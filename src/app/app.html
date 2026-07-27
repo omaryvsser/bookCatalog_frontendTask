@@ -1,55 +1,27 @@
 @switch (currentScreen()) {
 
   @case ('book-list') {
-    <app-book-list
-     [books]="books()"
-     (addBook) = "currentScreen.set('book-form')"
-     (exploreOrders)="currentScreen.set('order-list')"
-     (viewBook)="openBookDetails($event)"
-     (editBook)="openEditBook($event)"
-     (deleteBook)="deleteBook($event)">
-    </app-book-list>
+    <app-book-list></app-book-list>
   }
 
   @case ('book-form') {
-    <app-book-form
-    [bookToEdit]="editingBook"
-    (saveBook)="onSaveBook($event)"
-    (cancelForm)="cancelForm()">
-    </app-book-form>
+    <app-book-form></app-book-form>
   }
 
   @case ('book-details') {
-    <app-book-details
-    [book]="selectedBook"
-    (back)="currentScreen.set('book-list')"
-    (edit)="openEditBook($event)">
-    </app-book-details>
+    <app-book-details></app-book-details>
   }
 
   @case ('order-list') {
-    <app-order-list
-    [orders] = "orders()"
-    (newOrder)="currentScreen.set('order-form')"
-    (viewOrder)="openOrderDetails($event)"
-    (backToBooks)="currentScreen.set('book-list')">
-    </app-order-list>
+    <app-order-list></app-order-list>
   }
 
   @case ('order-form') {
-    <app-order-form
-    [books]="books()"
-    (placeNewOrder)="createOrder($event)"
-    (backToOrders)="currentScreen.set('order-list')">
-    </app-order-form>
+    <app-order-form></app-order-form>
   }
 
   @case ('order-details') {
-    <app-order-details
-    [order] = "selectedOrder()"
-    (back)="currentScreen.set('order-list')">
-    </app-order-details>
+    <app-order-details></app-order-details>
   }
 
 }
-

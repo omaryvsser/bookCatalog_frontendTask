@@ -1,37 +1,38 @@
-import { Component, input, output } from '@angular/core';
+import { Component } from '@angular/core';
 import { Header } from '../../shared/header/header';
-import { MatAnchor } from "@angular/material/button";
+import { MatAnchor } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
-import { Book } from '../../../models';
-
+import { selectedBook, openEditBook } from '../book.store';
+import { currentScreen } from '../../../app.state';
 
 @Component({
   selector: 'app-book-details',
   standalone: true,
-  imports: [Header,
-     MatAnchor,
-     MatCardModule,
-     MatButtonModule,
-     MatChipsModule],
+  imports: [
+    Header,
+    MatAnchor,
+    MatCardModule,
+    MatButtonModule,
+    MatChipsModule
+  ],
   templateUrl: './book-details.html',
   styleUrl: './book-details.css'
 })
 export class BookDetails {
 
-  book = input<Book | null>(null);
-  back = output<void>();
-  edit = output<Book>();
+  book = selectedBook;
 
   backToList() {
-    this.back.emit();
+    currentScreen.set('book-list');
   }
 
-  editBook(){
-    const currentBook = this.book();
-    if (currentBook) {
-      this.edit.emit(currentBook);
+  editBook() {
+    const current = selectedBook();
+    if (current) {
+      openEditBook(current);
     }
   }
+
 }

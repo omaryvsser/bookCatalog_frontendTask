@@ -1,37 +1,38 @@
-import { Component, input, output } from '@angular/core';
+import { Component } from '@angular/core';
 import { Header } from '../../shared/header/header';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTableModule } from '@angular/material/table';
 import { Order } from '../../../models';
+import { orders, openOrderDetails } from '../order.store';
+import { currentScreen } from '../../../app.state';
 
 @Component({
   selector: 'app-order-list',
   imports: [
-  Header,
-  MatCardModule,
-  MatButtonModule,
-  MatTableModule
-],
+    Header,
+    MatCardModule,
+    MatButtonModule,
+    MatTableModule
+  ],
   templateUrl: './order-list.html',
   styleUrl: './order-list.css',
 })
 export class OrderList {
-  orders = input<Order[]>([]);
 
-  viewOrder = output<Order>();
+  // Read directly from the order store — no input() needed
+  orders = orders;
+
   openOrderDetails(order: Order) {
-    this.viewOrder.emit(order);
+    openOrderDetails(order);
   }
 
-  newOrder = output<void>();
   openNewOrder() {
-    this.newOrder.emit();
+    currentScreen.set('order-form');
   }
 
-  backToBooks = output<void>();
   goToBooks() {
-    this.backToBooks.emit();
+    currentScreen.set('book-list');
   }
 
 }

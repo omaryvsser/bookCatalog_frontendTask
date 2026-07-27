@@ -118,7 +118,7 @@
         class="save-btn"
         [disabled]="bookform.invalid"
         (click)="save()">
-        {{bookToEdit() ? 'Update Book' : 'Save Book'}}
+        {{editingBook() ? 'Update Book' : 'Save Book'}}
       </button>
 
       <button

@@ -1,4 +1,4 @@
-import { Component, input, output, signal, computed } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -6,45 +6,42 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { Header } from '../../shared/header/header';
 import { Book, OrderItem } from '../../../models';
+import { books } from '../../books/book.store';
+import { createOrder } from '../order.store';
+import { currentScreen } from '../../../app.state';
 
 @Component({
   selector: 'app-order-form',
   imports: [
-  Header,
-  FormsModule,
-  MatCardModule,
-  MatButtonModule,
-  MatInputModule,
-  MatFormFieldModule
+    Header,
+    FormsModule,
+    MatCardModule,
+    MatButtonModule,
+    MatInputModule,
+    MatFormFieldModule
   ],
   templateUrl: './order-form.html',
   styleUrl: './order-form.css',
 })
 export class OrderForm {
 
-  books = input<Book[]>([]);
+  books = books; //shared from book-store
 
-  cart = signal<OrderItem[]>([]);
+  cart = signal<OrderItem[]>([]); //local Cart
 
-  grandTotal = computed(()=> {
-    return this.cart().reduce(
-      (total, item) => total + item.subtotal,
-      0
-    );
-  });
+  grandTotal = computed(() =>
+    this.cart().reduce((total, item) => total + item.subtotal, 0)
+  );
 
   addToCart(book: Book) {
     const orderQty = book.orderQuantity ?? 1;
 
     this.cart.update(cart => {
-      const existingItem = cart.find(
-        item => item.book.id === book.id
-      );
+      const existingItem = cart.find(item => item.book.id === book.id);
 
       if (existingItem) {
         existingItem.quantity += orderQty;
-        existingItem.subtotal =
-          existingItem.quantity * book.price;
+        existingItem.subtotal = existingItem.quantity * book.price;
         return [...cart];
       }
 
@@ -62,7 +59,6 @@ export class OrderForm {
       book.availableQuantity -= orderQty;
     }
     book.orderQuantity = 1;
-
   }
 
   removeFromCart(item: OrderItem) {
@@ -75,14 +71,12 @@ export class OrderForm {
     );
   }
 
-  placeNewOrder = output<OrderItem[]>();
   placeOrder() {
-    this.placeNewOrder.emit(this.cart());
+    createOrder(this.cart());
   }
 
-  backToOrders = output<void>();
   goBack() {
-    this.backToOrders.emit();
+    currentScreen.set('order-list');
   }
 
 }

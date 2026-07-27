@@ -4,13 +4,13 @@
 
   <h2>Book Catalog</h2>
 
-  <button mat-raised-button color="primary"
+  <button type="button" mat-raised-button color="primary"
   (click)="openAddBookForm()">
     <mat-icon>add</mat-icon>
     Add New Book
   </button>
 
-  <button mat-raised-button
+  <button type="button" mat-raised-button
   class="orders-btn"
   (click)="openOrders()">
     Explore Orders
@@ -63,18 +63,18 @@
 
       <td class="actions">
 
-        <button mat-raised-button
+        <button type="button" mat-raised-button
         class="view-btn"
         (click)="openBookDetails(book)">
           View
         </button>
 
-        <button mat-raised-button class="edit-btn"
+        <button type="button" mat-raised-button class="edit-btn"
         (click)="openEditBook(book)">
           Edit
         </button>
 
-        <button mat-raised-button
+        <button type="button" mat-raised-button
         class="delete-btn"
         (click)="deleteBookById(book.id)">
           Delete

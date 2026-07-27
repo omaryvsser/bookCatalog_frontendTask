@@ -1,8 +1,9 @@
-import { Component, input, output } from '@angular/core';
+import { Component } from '@angular/core';
 import { Header } from '../../shared/header/header';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { Order } from '../../../models';
+import { selectedOrder } from '../order.store';
+import { currentScreen } from '../../../app.state';
 
 @Component({
   selector: 'app-order-details',
@@ -17,12 +18,10 @@ import { Order } from '../../../models';
 })
 export class OrderDetails {
 
-  order = input<Order | null>(null);
-
-  back = output<void>();
+  order = selectedOrder;
 
   goBack() {
-    this.back.emit();
+    currentScreen.set('order-list');
   }
 
 }

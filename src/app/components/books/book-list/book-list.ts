@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTableModule } from '@angular/material/table';
@@ -7,6 +7,8 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Header } from '../../shared/header/header';
 import { Book } from '../../../models';
+import { books, deleteBook, openBookDetails, openEditBook } from '../book.store';
+import { currentScreen } from '../../../app.state';
 
 @Component({
   selector: 'app-book-list',
@@ -24,33 +26,29 @@ import { Book } from '../../../models';
 })
 export class BookList {
 
-  books = input<Book[]>([]);
+  // Read directly from the book-store without input
+  books = books;
 
-  addBook = output<void>();
   openAddBookForm() {
-    this.addBook.emit();
+    currentScreen.set('book-form');
   }
 
-  viewBook = output<Book>();
   openBookDetails(book: Book) {
-    this.viewBook.emit(book);
+    openBookDetails(book);
   }
 
-  editBook = output<Book>();
-  openEditBook(book: Book){
-    this.editBook.emit(book);
+  openEditBook(book: Book) {
+    openEditBook(book);
   }
 
-  deleteBook = output<number>();
   deleteBookById(id: number | undefined) {
     if (id !== undefined) {
-      this.deleteBook.emit(id);
+      deleteBook(id);
     }
   }
 
-  exploreOrders = output<void>();
-  openOrders(){
-    this.exploreOrders.emit();
+  openOrders() {
+    currentScreen.set('order-list');
   }
 
 }
