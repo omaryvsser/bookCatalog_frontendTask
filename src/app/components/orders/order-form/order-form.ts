@@ -8,8 +8,7 @@ import { Header } from '../../shared/header/header';
 import { Book, OrderItem } from '../../../models';
 import { books } from '../../books/book.store';
 import { createOrder } from '../order.store';
-import { currentScreen } from '../../../app.state';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-order-form',
   imports: [
@@ -25,6 +24,7 @@ import { currentScreen } from '../../../app.state';
 })
 export class OrderForm {
 
+  constructor(private router: Router) {}
   books = books; //shared from book-store
 
   cart = signal<OrderItem[]>([]); //local Cart
@@ -76,7 +76,7 @@ export class OrderForm {
   }
 
   goBack() {
-    currentScreen.set('order-list');
+    this.router.navigate(['/orders']);
   }
 
 }

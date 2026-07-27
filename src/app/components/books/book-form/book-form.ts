@@ -7,6 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { Header } from '../../shared/header/header';
 import { Book } from '../../../models';
 import { editingBook, saveBook, cancelEdit } from '../book.store';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-book-form',
@@ -24,6 +25,7 @@ import { editingBook, saveBook, cancelEdit } from '../book.store';
 })
 export class BookForm implements OnInit {
 
+  constructor(private router: Router) {}
   editingBook = editingBook;
 
   book: Book = {
@@ -52,7 +54,7 @@ export class BookForm implements OnInit {
   }
 
   cancel() {
-    cancelEdit();
+    this.router.navigate(['/books']);
   }
 
 }

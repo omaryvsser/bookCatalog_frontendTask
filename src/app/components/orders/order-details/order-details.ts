@@ -3,8 +3,7 @@ import { Header } from '../../shared/header/header';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { selectedOrder } from '../order.store';
-import { currentScreen } from '../../../app.state';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-order-details',
   standalone: true,
@@ -18,10 +17,11 @@ import { currentScreen } from '../../../app.state';
 })
 export class OrderDetails {
 
+  constructor(private router: Router) {}
   order = selectedOrder;
 
   goBack() {
-    currentScreen.set('order-list');
+    this.router.navigate(['/orders']);
   }
 
 }

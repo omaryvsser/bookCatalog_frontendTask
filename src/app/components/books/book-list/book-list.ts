@@ -7,8 +7,8 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Header } from '../../shared/header/header';
 import { Book } from '../../../models';
-import { books, deleteBook, openBookDetails, openEditBook } from '../book.store';
-import { currentScreen } from '../../../app.state';
+import { books, deleteBook} from '../book.store';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-book-list',
@@ -26,19 +26,21 @@ import { currentScreen } from '../../../app.state';
 })
 export class BookList {
 
+  constructor(private router: Router) {}
+
   // Read directly from the book-store without input
   books = books;
 
   openAddBookForm() {
-    currentScreen.set('book-form');
+    this.router.navigate(['/books/new']);
   }
 
   openBookDetails(book: Book) {
-    openBookDetails(book);
+    this.router.navigate(['/books', book.id]);
   }
 
   openEditBook(book: Book) {
-    openEditBook(book);
+    this.router.navigate(['/books/edit', book.id]);
   }
 
   deleteBookById(id: number | undefined) {
@@ -48,7 +50,7 @@ export class BookList {
   }
 
   openOrders() {
-    currentScreen.set('order-list');
+    this.router.navigate(['/orders']);
   }
 
 }

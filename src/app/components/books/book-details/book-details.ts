@@ -5,8 +5,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
 import { selectedBook, openEditBook } from '../book.store';
-import { currentScreen } from '../../../app.state';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-book-details',
   standalone: true,
@@ -22,10 +21,11 @@ import { currentScreen } from '../../../app.state';
 })
 export class BookDetails {
 
+  constructor(private router: Router) {}
   book = selectedBook;
 
   backToList() {
-    currentScreen.set('book-list');
+    this.router.navigate(['/books']);
   }
 
   editBook() {

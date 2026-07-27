@@ -5,8 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatTableModule } from '@angular/material/table';
 import { Order } from '../../../models';
 import { orders, openOrderDetails } from '../order.store';
-import { currentScreen } from '../../../app.state';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-order-list',
   imports: [
@@ -20,19 +19,19 @@ import { currentScreen } from '../../../app.state';
 })
 export class OrderList {
 
-  // Read directly from the order store — no input() needed
-  orders = orders;
+  constructor(private router: Router) {}
+  orders = orders; // Read directly from the order store — no input() needed
 
   openOrderDetails(order: Order) {
     openOrderDetails(order);
   }
 
   openNewOrder() {
-    currentScreen.set('order-form');
+    this.router.navigate(['/orders/new']);
   }
 
   goToBooks() {
-    currentScreen.set('book-list');
+    this.router.navigate(['/books']);
   }
 
 }

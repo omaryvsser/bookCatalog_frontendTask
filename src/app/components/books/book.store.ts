@@ -60,6 +60,7 @@ export function saveBook(book: Book): void {
 }
 
 export function openBookDetails(book: Book): void {
+  console.log("navigate to book/new")
   selectedBook.set(book);
   currentScreen.set('book-details');
 }

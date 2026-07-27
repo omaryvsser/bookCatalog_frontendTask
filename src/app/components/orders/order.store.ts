@@ -4,7 +4,8 @@ import { currentScreen } from '../../app.state';
 
 // ── State ─────────────────────────────────────────────────────────────────────
 
-export const orders = signal<Order[]>([
+export const orders = signal<Order[]>(
+  [
   {
     id: 1001,
     date: '20 Jul 2026',
